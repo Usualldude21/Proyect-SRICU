@@ -1,3 +1,15 @@
-storage
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variables de entorno reales (NO subir credenciales a Git)
 .env
-.venv
+
+# Almacenamiento local de imágenes pesadas y mosaicos de OpenStreetMap
+storage/incidentes/*
+storage/map_tiles/*
+!storage/incidentes/.gitkeep
+!storage/map_tiles/.gitkeep
