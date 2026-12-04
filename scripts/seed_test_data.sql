@@ -26,7 +26,8 @@ INSERT INTO usuarios (
 ('DEP-003', 'Sr. Roberto Carlos Mendoza Peña', 'conserjeria@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'departamento', 3, 1),
 ('DEP-004', 'Cmdte. Héctor Eduardo Silva Ríos', 'seguridad@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'departamento', 4, 1);
 
--- 2. Incidentes de ejemplo (IDs 1-4)
+-- 2. Incidentes de ejemplo (IDs 1-4) con coordenadas dentro del campus
+-- Bounding box: lat 25.761110 a 25.764170 | lng -103.016330 a -103.008370
 INSERT INTO incidentes (
     usuario_id,
     departamento_id,
@@ -39,10 +40,10 @@ INSERT INTO incidentes (
     fecha_resolucion,
     resuelto_por_usuario_id
 ) VALUES
-(1, 1, 'Fuga de agua en lavabo del edificio B', 'Hay un goteo constante bajo el segundo lavabo y se está formando charco en el pasillo.', 'no_completado', 25.75821400, -102.98412000, 'Edificio B, Planta Baja, Baños Hombres', NULL, NULL),
-(4, 2, 'Proyector sin señal HDMI en Aula Magna', 'El proyector enciende pero no detecta la entrada HDMI de la computadora docente.', 'no_completado', 25.75864000, -102.98385000, 'Edificio Central, Aula Magna', NULL, NULL),
-(2, 3, 'Bote de basura desbordado en explanada norte', 'Los contenedores de residuos cerca de las bancas están llenos desde ayer por la tarde.', 'completado', 25.75901200, -102.98451000, 'Explanada Norte, junto a cafetería', '2026-11-30 14:20:00', 9),
-(5, 4, 'Luminaria apagada en andador de estacionamiento', 'Dos postes de luz no encienden al caer la tarde en el acceso peatonal trasero.', 'no_completado', 25.75789000, -102.98492000, 'Estacionamiento Trasero, Andador Sur', NULL, NULL);
+(1, 1, 'Fuga de agua en lavabo del edificio B', 'Hay un goteo constante bajo el segundo lavabo y se está formando charco en el pasillo.', 'no_completado', 25.76240000, -103.01480000, 'Edificio B, Planta Baja, Baños Hombres', NULL, NULL),
+(4, 2, 'Proyector sin señal HDMI en Aula Magna', 'El proyector enciende pero no detecta la entrada HDMI de la computadora docente.', 'no_completado', 25.76310000, -103.01320000, 'Edificio Central, Aula Magna', NULL, NULL),
+(2, 3, 'Bote de basura desbordado en explanada norte', 'Los contenedores de residuos cerca de las bancas están llenos desde ayer por la tarde.', 'completado', 25.76350000, -103.01180000, 'Explanada Norte, junto a cafetería', '2026-11-30 14:20:00', 9),
+(5, 4, 'Luminaria apagada en andador de estacionamiento', 'Dos postes de luz no encienden al caer la tarde en el acceso peatonal trasero.', 'no_completado', 25.76180000, -103.01080000, 'Estacionamiento Trasero, Andador Sur', NULL, NULL);
 
 -- 3. Imágenes de reporte
 -- NOTA: los archivos deben existir en storage/incidentes/2026/
