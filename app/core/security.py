@@ -98,3 +98,18 @@ def obtener_usuario_actual(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return decodificar_token(credentials.credentials)
+
+
+ROLES_CREADORES_REPORTE = frozenset({"alumno", "profesor"})
+
+
+def requiere_creador_de_reporte(
+    token_data: dict[str, Any] = Depends(obtener_usuario_actual),
+) -> dict[str, Any]:
+    """Permite crear reportes únicamente a usuarios con rol ``alumno`` o ``profesor``."""
+    if token_data.get("rol") not in ROLES_CREADORES_REPORTE:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo los alumnos y profesores pueden crear reportes",
+        )
+    return token_data

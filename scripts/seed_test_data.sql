@@ -44,7 +44,8 @@ INSERT INTO incidentes (
 (2, 3, 'Bote de basura desbordado en explanada norte', 'Los contenedores de residuos cerca de las bancas están llenos desde ayer por la tarde.', 'completado', 25.75901200, -102.98451000, 'Explanada Norte, junto a cafetería', '2026-11-30 14:20:00', 9),
 (5, 4, 'Luminaria apagada en andador de estacionamiento', 'Dos postes de luz no encienden al caer la tarde en el acceso peatonal trasero.', 'no_completado', 25.75789000, -102.98492000, 'Estacionamiento Trasero, Andador Sur', NULL, NULL);
 
--- 3. Imágenes de reporte y evidencia de resolución
+-- 3. Imágenes de reporte
+-- NOTA: los archivos deben existir en storage/incidentes/2026/
 INSERT INTO imagenes_incidente (
     incidente_id,
     ruta_relativa,
@@ -53,11 +54,9 @@ INSERT INTO imagenes_incidente (
     peso_bytes,
     tipo_evidencia
 ) VALUES
-(1, '2026/11/inc_1_fuga_01.webp', 'fuga_lavabo.jpg', 'webp', 482310, 'reporte'),
-(1, '2026/11/inc_1_charco_02.webp', 'charco_pasillo.jpg', 'webp', 519040, 'reporte'),
-(2, '2026/11/inc_2_proyector_01.webp', 'sin_senal.png', 'webp', 310200, 'reporte'),
-(3, '2026/11/inc_3_basura_antes.webp', 'contenedor_lleno.jpg', 'webp', 620150, 'reporte'),
-(3, '2026/11/inc_3_basura_despues.webp', 'area_limpia.jpg', 'webp', 540800, 'resolucion');
+(1, '2026/imagenprueba1.png', 'imagenprueba1.png', 'png', 189015, 'reporte'),
+(2, '2026/imagenprueba2.png', 'imagenprueba2.png', 'png', 436918, 'reporte'),
+(3, '2026/imagenprueba3.png', 'imagenprueba3.png', 'png', 104051, 'reporte');
 
 -- 4. Votos de apoyo (1 voto por usuario e incidente)
 INSERT INTO votos_incidente (usuario_id, incidente_id) VALUES

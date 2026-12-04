@@ -5,9 +5,10 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
-from app.routers import auth
+from app.routers import auth, incidentes
 
 
 @asynccontextmanager
@@ -17,9 +18,16 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     yield
 
 
+# Las carpetas deben existir antes de montar StaticFiles.
+settings.ensure_storage_dirs()
+
 app = FastAPI(
     title="SRICU API - Reporte de Incidentes Universitarios",
-    version="0.1.0",
+    version="0.2.0",
+    description=(
+        "Backend de la plataforma de reporte de incidentes universitarios. "
+        "Fase 1: autenticación. Fase 2: reportes con fotografías y mapa offline."
+    ),
     lifespan=lifespan,
 )
 
@@ -32,6 +40,21 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(incidentes.router)
+
+# Fotografías de los incidentes: /media/2026/12/<uuid>.jpg
+app.mount(
+    "/media",
+    StaticFiles(directory=settings.incidentes_dir),
+    name="media",
+)
+
+# Mosaicos offline de OpenStreetMap: /tiles/{z}/{x}/{y}.png
+app.mount(
+    "/tiles",
+    StaticFiles(directory=settings.map_tiles_dir),
+    name="tiles",
+)
 
 
 @app.get("/", tags=["Salud"])
