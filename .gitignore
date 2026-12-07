@@ -13,3 +13,11 @@ storage/incidentes/*
 storage/map_tiles/*
 !storage/incidentes/.gitkeep
 !storage/map_tiles/.gitkeep
+
+# Caches de PHP y herramientas
+.phpunit.result.cache
+vendor/
+
+# Archivos de sesión temporales
+cookies*.txt
+*.html.bak
