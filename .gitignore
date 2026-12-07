@@ -8,11 +8,11 @@ __pycache__/
 # Variables de entorno reales (NO subir credenciales a Git)
 .env
 
-# Almacenamiento local de imágenes pesadas y mosaicos de OpenStreetMap
+# Imágenes subidas por usuarios (no se versionan)
 storage/incidentes/*
-storage/map_tiles/*
 !storage/incidentes/.gitkeep
-!storage/map_tiles/.gitkeep
+
+# Mosaicos offline del campus (sí se versionan para que el frontend los descargue)
 
 # Caches de PHP y herramientas
 .phpunit.result.cache
