@@ -113,3 +113,15 @@ def requiere_creador_de_reporte(
             detail="Solo los alumnos y profesores pueden crear reportes",
         )
     return token_data
+
+
+def requiere_departamento(
+    token_data: dict[str, Any] = Depends(obtener_usuario_actual),
+) -> dict[str, Any]:
+    """Permite el acceso únicamente a usuarios con rol ``departamento``."""
+    if token_data.get("rol") != "departamento":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Esta acción es exclusiva del personal de departamento",
+        )
+    return token_data

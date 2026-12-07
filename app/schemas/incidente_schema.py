@@ -7,6 +7,7 @@ from datetime import datetime
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.core.config import settings
+from app.schemas.comentario_schema import ComentarioOut
 
 
 class IncidenteCreate(BaseModel):
@@ -82,3 +83,79 @@ class IncidenteOut(BaseModel):
     fecha_resolucion: datetime | None = None
     resuelto_por_usuario_id: int | None = None
     imagenes: list[ImagenIncidenteOut] = Field(default_factory=list)
+
+
+# ==========================================================
+# Fase 3: feed, detalle, votos y pines del mapa
+# ==========================================================
+
+
+class IncidenteResumen(BaseModel):
+    """Elemento del feed: datos esenciales sin las imágenes completas."""
+
+    id: int
+    usuario_id: int
+    autor_nombre: str
+    departamento_id: int
+    departamento_nombre: str
+    titulo: str
+    descripcion: str
+    estado: str
+    latitud: float
+    longitud: float
+    referencia_lugar: str | None = None
+    fecha_publicacion: datetime
+    fecha_actualizacion: datetime
+    fecha_resolucion: datetime | None = None
+    imagen_portada: str | None = Field(
+        default=None, description="URL de la primera imagen del reporte, si existe"
+    )
+    total_votos: int = Field(default=0, description="Votos de apoyo recibidos")
+    voto_propio: bool = Field(default=False, description="Si el usuario actual ya votó")
+    total_comentarios: int = Field(default=0, description="Comentarios del hilo")
+
+
+class PaginaIncidentes(BaseModel):
+    """Página del feed con metadatos de paginación."""
+
+    items: list[IncidenteResumen]
+    total: int
+    pagina: int
+    por_pagina: int
+    total_paginas: int
+
+
+class IncidenteDetalle(IncidenteOut):
+    """Incidente completo con votos y comentarios del hilo."""
+
+    total_votos: int = 0
+    voto_propio: bool = False
+    comentarios: list[ComentarioOut] = Field(default_factory=list)
+
+
+class VotoEstado(BaseModel):
+    """Respuesta al votar o quitar un voto."""
+
+    incidente_id: int
+    total_votos: int
+    voto_propio: bool
+
+
+class PinMapa(BaseModel):
+    """Pin de un incidente sobre el croquis Leaflet del campus."""
+
+    id: int
+    titulo: str
+    estado: str
+    latitud: float
+    longitud: float
+    departamento_nombre: str
+    total_votos: int
+    fecha_publicacion: datetime
+
+
+class MapaOut(BaseModel):
+    """Pines del mapa y límites geográficos del campus para Leaflet."""
+
+    limites_campus: dict[str, float]
+    pines: list[PinMapa]

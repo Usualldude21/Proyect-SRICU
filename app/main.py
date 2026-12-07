@@ -8,7 +8,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
-from app.routers import auth, incidentes
+from app.routers import (
+    auth,
+    dashboard,
+    departamentos,
+    incidentes,
+    mapa,
+)
 
 
 @asynccontextmanager
@@ -40,7 +46,10 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(departamentos.router)
 app.include_router(incidentes.router)
+app.include_router(dashboard.router)
+app.include_router(mapa.router)
 
 # Fotografías de los incidentes: /media/2026/12/<uuid>.jpg
 app.mount(
