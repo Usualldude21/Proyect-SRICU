@@ -11,20 +11,20 @@ INSERT INTO usuarios (
     activo
 ) VALUES
 -- Alumnos (IDs 1-3)
-('22040115', 'Sofía Alejandra Mendoza Ruiz', 'sofia.mendoza@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'alumno', NULL, 1),
-('22040289', 'Diego Armando Castillo Torres', 'diego.castillo@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'alumno', NULL, 1),
-('23040512', 'Valeria Montserrat Navarro Vega', 'valeria.navarro@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'alumno', NULL, 1),
+('22040115', 'Sofía Alejandra Mendoza Ruiz', 'sofia.mendoza@universidad.edu.mx', '$2b$12$swr4E/w5DMwmKufRjvHs5OgMiq/vRSgxiLpyQe9Kd817Oj6Gwr3PK', 'alumno', NULL, 1),
+('22040289', 'Diego Armando Castillo Torres', 'diego.castillo@universidad.edu.mx', '$2b$12$cqH40SE4HAaIGpeGqyRUeuvhknH7qP71n74o7B/zdLTUlyBanA6Uy', 'alumno', NULL, 1),
+('23040512', 'Valeria Montserrat Navarro Vega', 'valeria.navarro@universidad.edu.mx', '$2b$12$fcIkjMRtdtHO8VdHn0P6g.6ZQtJbQT8P8t54K7AeBFvfywX8gAfOe', 'alumno', NULL, 1),
 
 -- Profesores (IDs 4-6)
-('NOM-1042', 'Dr. Carlos Alberto Ramírez Soto', 'carlos.ramirez@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'profesor', NULL, 1),
-('NOM-1087', 'Mtra. Laura Elena Domínguez Cruz', 'laura.dominguez@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'profesor', NULL, 1),
-('NOM-1124', 'Ing. Fernando Javier Morales Ortiz', 'fernando.morales@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'profesor', NULL, 1),
+('NOM-1042', 'Dr. Carlos Alberto Ramírez Soto', 'carlos.ramirez@universidad.edu.mx', '$2b$12$7BIoTay2XqdXe8JXgdOOD.Of0iQz0RUD07J6E1yX8QouvhrAaIx8W', 'profesor', NULL, 1),
+('NOM-1087', 'Mtra. Laura Elena Domínguez Cruz', 'laura.dominguez@universidad.edu.mx', '$2b$12$CsZTaB5BXmyjUMqncBt1k.xl6g5jpLFfuHBOvRM03/.5MuIH58oBC', 'profesor', NULL, 1),
+('NOM-1124', 'Ing. Fernando Javier Morales Ortiz', 'fernando.morales@universidad.edu.mx', '$2b$12$5Q7CSgJPPqDbo0iOmxrxFOF.g7HsN.LWB9sDaV5IDd879zz9M8M5S', 'profesor', NULL, 1),
 
 -- Personal de Departamentos (IDs 7-10 -> deptos 1 a 4)
-('DEP-001', 'Lic. Mariana Isabel Herrera Díaz', 'mantenimiento@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'departamento', 1, 1),
-('DEP-002', 'Ing. Ana Patricia Reyes Luna', 'soporte.ti@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'departamento', 2, 1),
-('DEP-003', 'Sr. Roberto Carlos Mendoza Peña', 'conserjeria@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'departamento', 3, 1),
-('DEP-004', 'Cmdte. Héctor Eduardo Silva Ríos', 'seguridad@universidad.edu.mx', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'departamento', 4, 1);
+('DEP-001', 'Lic. Mariana Isabel Herrera Díaz', 'mantenimiento@universidad.edu.mx', '$2b$12$RjhiqnwCn.luWRDc.dMPluvHktya3RJcEyo6mNhFfNFdEkymJkxue', 'departamento', 1, 1),
+('DEP-002', 'Ing. Ana Patricia Reyes Luna', 'soporte.ti@universidad.edu.mx', '$2b$12$LTdGx1ghCgxxFmXCey8YzO68jm2Out6SvQEx7onvq0gUTDfjC7mrK', 'departamento', 2, 1),
+('DEP-003', 'Sr. Roberto Carlos Mendoza Peña', 'conserjeria@universidad.edu.mx', '$2b$12$T6RnZe5E8RVnD1aI8.eoau7lO2Ppd9/jYILLZhsWdAkFdzTaUhBwu', 'departamento', 3, 1),
+('DEP-004', 'Cmdte. Héctor Eduardo Silva Ríos', 'seguridad@universidad.edu.mx', '$2b$12$IJeOLgqOldOW.Ye248YeO.cUMT.0fw1Q1hP2G8rW2E7k1LQ1TlsEK', 'departamento', 4, 1);
 
 -- 2. Incidentes de ejemplo (IDs 1-4) con coordenadas dentro del campus
 -- Bounding box: lat 25.761110 a 25.764170 | lng -103.016330 a -103.008370
