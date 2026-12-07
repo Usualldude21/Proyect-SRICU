@@ -4,10 +4,11 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/lib/auth.php';
+requiere_rol('alumno', 'profesor');
+
 $titulo = 'Nuevo reporte';
 $usar_leaflet = true;
-require_once __DIR__ . '/partials/cabecera.php';
-requiere_rol('alumno', 'profesor');
 
 $error = null;
 
@@ -46,6 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = mensaje_error($respuesta);
     }
 }
+
+require_once __DIR__ . '/partials/cabecera.php';
 ?>
 
 <section class="cabecera-seccion">

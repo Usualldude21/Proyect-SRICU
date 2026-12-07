@@ -99,9 +99,14 @@ final class ApiCliente
         return new CURLFile($subida['tmp_name'], $tipo, $subida['name']);
     }
 
-    /** URL absoluta de un recurso estático de la API (fotos, mosaicos). */
+    /** URL del proxy de imágenes del propio frontend (funciona en local y por internet). */
     public static function urlAbsoluta(string $rutaRelativa): string
     {
-        return API_BASE . $rutaRelativa;
+        // "/media/2026/12/x.png" -> "media.php?ruta=2026/12/x.png"
+        $ruta = ltrim($rutaRelativa, '/');
+        if (str_starts_with($ruta, 'media/')) {
+            $ruta = substr($ruta, 6);
+        }
+        return 'media.php?ruta=' . urlencode($ruta);
     }
 }
