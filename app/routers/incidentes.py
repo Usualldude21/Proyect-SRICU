@@ -1,23 +1,39 @@
-"""Rutas de incidentes: POST /incidentes con foto (Fase 2).
-
-El feed (GET /incidentes) y los votos se agregan en la Fase 3.
-"""
+"""Rutas de incidentes: creación, feed, detalle, votos, comentarios y cierre."""
 
 import logging
+from datetime import datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from pydantic import ValidationError
+from sqlalchemy import func, select
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from app.core.security import requiere_creador_de_reporte
+from app.core.security import (
+    obtener_usuario_actual,
+    requiere_creador_de_reporte,
+    requiere_departamento,
+)
 from app.db.database import get_db
-from app.db.models import Departamento, ImagenIncidente, Incidente, Usuario
+from app.db.models import (
+    Comentario,
+    Departamento,
+    ImagenIncidente,
+    Incidente,
+    Usuario,
+    VotoIncidente,
+)
+from app.schemas.comentario_schema import ComentarioCreate, ComentarioOut
 from app.schemas.incidente_schema import (
     ImagenIncidenteOut,
     IncidenteCreate,
+    IncidenteDetalle,
     IncidenteOut,
+    IncidenteResumen,
+    PaginaIncidentes,
+    VotoEstado,
+    VotoRequest,
 )
 from app.services.storage_service import (
     ErrorAlmacenamiento,
@@ -194,22 +210,6 @@ async def crear_incidente(
 # ==========================================================
 # Fase 3: feed, detalle, votos, comentarios y cierre
 # ==========================================================
-
-from datetime import datetime
-
-from fastapi import Query
-from sqlalchemy import func, select
-from sqlalchemy.orm import selectinload
-
-from app.core.security import obtener_usuario_actual, requiere_departamento
-from app.db.models import Comentario, VotoIncidente
-from app.schemas.comentario_schema import ComentarioCreate, ComentarioOut
-from app.schemas.incidente_schema import (
-    IncidenteDetalle,
-    IncidenteResumen,
-    PaginaIncidentes,
-    VotoEstado,
-)
 
 
 def _contar_votos(db: Session, ids: list[int]) -> dict[int, int]:
@@ -504,6 +504,24 @@ def quitar_voto(
     )
 
 
+# Alias de compatibilidad solicitado en el cronograma: POST /votar
+router_votos = APIRouter(prefix="/votar", tags=["Incidentes"])
+
+
+@router_votos.post(
+    "",
+    response_model=VotoEstado,
+    summary="Apoyar un incidente (alias POST /votar)",
+)
+def votar_incidente_alias(
+    payload: VotoRequest,
+    token_data: Annotated[dict, Depends(obtener_usuario_actual)],
+    db: Annotated[Session, Depends(get_db)],
+) -> VotoEstado:
+    """Alias del voto anidado; recibe ``{"incidente_id": N}`` en el cuerpo JSON."""
+    return votar_incidente(payload.incidente_id, token_data, db)
+
+
 @router.get(
     "/{incidente_id}/comentarios",
     response_model=list[ComentarioOut],
@@ -591,7 +609,7 @@ def crear_comentario(
 @router.patch(
     "/{incidente_id}/completar",
     response_model=IncidenteDetalle,
-    summary="Marcar un incidente como completado con evidencia fotográfica",
+    summary="Marcar un incidente como completado con nota y evidencia opcional",
 )
 async def completar_incidente(
     incidente_id: int,
@@ -601,10 +619,15 @@ async def completar_incidente(
         UploadFile | None,
         File(description="Fotografía de evidencia de la resolución (opcional)"),
     ] = None,
+    comentario_cierre: Annotated[
+        str | None,
+        Form(max_length=2000, description="Nota de resolución (opcional)"),
+    ] = None,
 ) -> IncidenteDetalle:
     """Cierra un reporte asignado al departamento del técnico autenticado.
 
     - Requiere rol ``departamento``; solo puede cerrar incidentes de su propia área.
+    - Guarda una nota de resolución como comentario oficial si se envía.
     - Guarda la foto de evidencia con ``tipo_evidencia = resolucion``.
     """
     incidente = _obtener_incidente(db, incidente_id)
@@ -619,6 +642,25 @@ async def completar_incidente(
             status_code=status.HTTP_409_CONFLICT,
             detail="El incidente ya fue marcado como completado",
         )
+
+    # Validar la nota antes de guardar la imagen para no dejar archivos huérfanos.
+    nota_cierre: ComentarioCreate | None = None
+    if comentario_cierre is not None and comentario_cierre.strip():
+        try:
+            nota_cierre = ComentarioCreate(contenido=comentario_cierre)
+        except ValidationError as exc:
+            detalles = [
+                {
+                    "loc": ["body", "comentario_cierre", *error.get("loc", ())],
+                    "msg": error.get("msg", "Dato inválido"),
+                    "type": error.get("type", "value_error"),
+                }
+                for error in exc.errors()
+            ]
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=detalles,
+            ) from exc
 
     imagen_evidencia = None
     if foto_evidencia is not None and foto_evidencia.filename:
@@ -644,6 +686,16 @@ async def completar_incidente(
     incidente.estado = "completado"
     incidente.fecha_resolucion = datetime.now()
     incidente.resuelto_por_usuario_id = token_data["usuario_id"]
+
+    if nota_cierre is not None:
+        db.add(
+            Comentario(
+                incidente_id=incidente.id,
+                usuario_id=token_data["usuario_id"],
+                contenido=nota_cierre.contenido,
+                es_nota_oficial=True,
+            )
+        )
 
     if imagen_evidencia is not None:
         incidente.imagenes.append(

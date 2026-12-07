@@ -48,6 +48,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(departamentos.router)
 app.include_router(incidentes.router)
+app.include_router(incidentes.router_votos)
 app.include_router(dashboard.router)
 app.include_router(mapa.router)
 

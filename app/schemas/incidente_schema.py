@@ -133,6 +133,12 @@ class IncidenteDetalle(IncidenteOut):
     comentarios: list[ComentarioOut] = Field(default_factory=list)
 
 
+class VotoRequest(BaseModel):
+    """Cuerpo del endpoint de compatibilidad ``POST /votar``."""
+
+    incidente_id: int = Field(..., gt=0, description="ID del incidente a apoyar")
+
+
 class VotoEstado(BaseModel):
     """Respuesta al votar o quitar un voto."""
 
