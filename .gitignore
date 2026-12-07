@@ -1,0 +1,10 @@
+# Variables de entorno con credenciales (NO subir a Git)
+.env
+
+# Caches de PHP y herramientas
+.phpunit.result.cache
+vendor/
+
+# Archos de sesión temporales
+cookies*.txt
+*.html.bak
