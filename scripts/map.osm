@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="openstreetmap-cgimap 2.1.1 (2983136 spike-06.openstreetmap.org)" copyright="OpenStreetMap and contributors" attribution="http://www.openstreetmap.org/copyright" license="http://opendatacommons.org/licenses/odbl/1-0/">
+ <bounds minlat="25.7611100" minlon="-103.0163300" maxlat="25.7641700" maxlon="-103.0083700"/>
+ <node id="4342395288" visible="true" version="2" changeset="75555283" timestamp="2019-10-11T10:10:25Z" user="GobiDesert" uid="9447009" lat="25.7572274" lon="-103.0164874"/>
+ <node id="4342395289" visible="true" version="2" changeset="75555283" timestamp="2019-10-11T10:10:25Z" user="GobiDesert" uid="9447009" lat="25.7573388" lon="-103.0164822"/>
+ <node id="4342395290" visible="true" version="2" changeset="52835739" timestamp="2017-10-11T18:20:22Z" user="evaldivia" uid="6743283" lat="25.7582020" lon="-103.0164178"/>
+ <node id="4342395291" visible="true" version="2" changeset="75555283" timestamp="2019-10-11T10:10:25Z" user="GobiDesert" uid="9447009" lat="25.7597035" lon="-103.0163723"/>
+ <node id="4342395293" visible="true" version="2" changeset="75655876" timestamp="2019-10-14T10:18:59Z" user="GobiDesert" uid="9447009" lat="25.7654759" lon="-103.0162268"/>
+ <node id="4342395297" visible="true" version="2" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7680579" lon="-103.0150574">
+  <tag k="railway" v="level_crossing"/>
+ </node>
+ <node id="4342395299" visible="true" version="2" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7694060" lon="-103.0141595"/>
+ <node id="4342395300" visible="true" version="2" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7700140" lon="-103.0141404"/>
+ <node id="4342395302" visible="true" version="3" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7743200" lon="-103.0144488"/>
+ <node id="4342395308" visible="true" version="2" changeset="75655876" timestamp="2019-10-14T10:18:59Z" user="GobiDesert" uid="9447009" lat="25.7670491" lon="-103.0157129"/>
+ <node id="4342395322" visible="true" version="2" changeset="75655876" timestamp="2019-10-14T10:18:59Z" user="GobiDesert" uid="9447009" lat="25.7659464" lon="-103.0161555"/>
+ <node id="4342395323" visible="true" version="2" changeset="75655876" timestamp="2019-10-14T10:18:59Z" user="GobiDesert" uid="9447009" lat="25.7673703" lon="-103.0155038"/>
+ <node id="5161475160" visible="true" version="1" changeset="52835582" timestamp="2017-10-11T18:15:19Z" user="evaldivia" uid="6743283" lat="25.7623185" lon="-103.0162967"/>
+ <node id="5161475161" visible="true" version="1" changeset="52835582" timestamp="2017-10-11T18:15:19Z" user="evaldivia" uid="6743283" lat="25.7629341" lon="-103.0156729">
+  <tag k="addr:city" v="San Pedro de las Colonias"/>
+  <tag k="addr:housenumber" v="53"/>
+  <tag k="addr:postcode" v="27087"/>
+  <tag k="addr:street" v="Del Tecnológico"/>
+  <tag k="amenity" v="university"/>
+  <tag k="name" v="Instituto Tecnológico de Superior de San Pedro de las Colonias"/>
+  <tag k="operator" v="Tecnológico Nacional de México"/>
+ </node>
+ <node id="5161490462" visible="true" version="1" changeset="52835739" timestamp="2017-10-11T18:20:22Z" user="evaldivia" uid="6743283" lat="25.7621308" lon="-103.0163017"/>
+ <node id="5161490463" visible="true" version="1" changeset="52835739" timestamp="2017-10-11T18:20:22Z" user="evaldivia" uid="6743283" lat="25.7583404" lon="-103.0164130"/>
+ <node id="5161518768" visible="true" version="1" changeset="52836189" timestamp="2017-10-11T18:34:49Z" user="evaldivia" uid="6743283" lat="25.7640759" lon="-103.0162121"/>
+ <node id="5161518769" visible="true" version="1" changeset="52836189" timestamp="2017-10-11T18:34:49Z" user="evaldivia" uid="6743283" lat="25.7638693" lon="-103.0084953"/>
+ <node id="5161518770" visible="true" version="1" changeset="52836189" timestamp="2017-10-11T18:34:49Z" user="evaldivia" uid="6743283" lat="25.7626326" lon="-103.0085383"/>
+ <node id="5161518771" visible="true" version="1" changeset="52836189" timestamp="2017-10-11T18:34:49Z" user="evaldivia" uid="6743283" lat="25.7612025" lon="-103.0093537"/>
+ <node id="5161518772" visible="true" version="1" changeset="52836189" timestamp="2017-10-11T18:34:49Z" user="evaldivia" uid="6743283" lat="25.7616277" lon="-103.0151687"/>
+ <node id="5161518773" visible="true" version="1" changeset="52836189" timestamp="2017-10-11T18:34:49Z" user="evaldivia" uid="6743283" lat="25.7622847" lon="-103.0157695"/>
+ <node id="6877663119" visible="true" version="1" changeset="75655876" timestamp="2019-10-14T10:18:59Z" user="GobiDesert" uid="9447009" lat="25.7665905" lon="-103.0159692"/>
+ <node id="6877663122" visible="true" version="1" changeset="75655876" timestamp="2019-10-14T10:18:59Z" user="GobiDesert" uid="9447009" lat="25.7625402" lon="-103.0162954"/>
+ <node id="6877871033" visible="true" version="1" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7687476" lon="-103.0145409"/>
+ <node id="6877871035" visible="true" version="1" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7692233" lon="-103.0142307"/>
+ <node id="6877871041" visible="true" version="1" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7731323" lon="-103.0142367"/>
+ <node id="6877871042" visible="true" version="1" changeset="75659972" timestamp="2019-10-14T11:21:47Z" user="GobiDesert" uid="9447009" lat="25.7744843" lon="-103.0144405"/>
+ <way id="531771118" visible="true" version="1" changeset="52836189" timestamp="2017-10-11T18:34:49Z" user="evaldivia" uid="6743283">
+  <nd ref="5161518768"/>
+  <nd ref="5161518769"/>
+  <nd ref="5161518770"/>
+  <nd ref="5161518771"/>
+  <nd ref="5161518772"/>
+  <nd ref="5161518773"/>
+  <nd ref="5161475160"/>
+  <nd ref="5161518768"/>
+  <tag k="addr:city" v="San Pedro de las Colonias"/>
+  <tag k="addr:housenumber" v="53"/>
+  <tag k="addr:postcode" v="27800"/>
+  <tag k="addr:street" v="del Tecnológico"/>
+  <tag k="amenity" v="university"/>
+  <tag k="email" v="direccion@tecsanpedro.edu.mx"/>
+  <tag k="internet_access" v="no"/>
+  <tag k="name" v="Instuto Tecnológico Superior de San Pedro de las Colonias"/>
+  <tag k="operator" v="Tecnológico Nacional de México"/>
+ </way>
+ <way id="734410512" visible="true" version="4" changeset="84343378" timestamp="2020-04-29T13:41:55Z" user="Ikohl" uid="10140113">
+  <nd ref="4342395288"/>
+  <nd ref="4342395289"/>
+  <nd ref="4342395290"/>
+  <nd ref="5161490463"/>
+  <nd ref="4342395291"/>
+  <nd ref="5161490462"/>
+  <nd ref="6877663122"/>
+  <nd ref="4342395293"/>
+  <nd ref="4342395322"/>
+  <nd ref="6877663119"/>
+  <nd ref="4342395308"/>
+  <nd ref="4342395323"/>
+  <nd ref="4342395297"/>
+  <nd ref="6877871033"/>
+  <nd ref="6877871035"/>
+  <nd ref="4342395299"/>
+  <nd ref="4342395300"/>
+  <nd ref="6877871041"/>
+  <nd ref="4342395302"/>
+  <nd ref="6877871042"/>
+  <tag k="highway" v="unclassified"/>
+  <tag k="name" v="Ramal a Bolívar"/>
+  <tag k="oneway" v="no"/>
+ </way>
+</osm>

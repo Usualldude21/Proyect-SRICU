@@ -1,10 +1,23 @@
-# Variables de entorno con credenciales (NO subir a Git)
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variables de entorno reales (NO subir credenciales a Git)
 .env
+
+# Imágenes subidas por usuarios (no se versionan)
+storage/incidentes/*
+!storage/incidentes/.gitkeep
+
+# Mosaicos offline del campus (sí se versionan para que el frontend los descargue)
 
 # Caches de PHP y herramientas
 .phpunit.result.cache
 vendor/
 
-# Archos de sesión temporales
+# Archivos de sesión temporales
 cookies*.txt
 *.html.bak
