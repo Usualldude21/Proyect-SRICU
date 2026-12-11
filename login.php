@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <button type="submit" class="btn btn-primario btn-completo">Entrar</button>
     </form>
-    <p class="nota">Usa las cuentas sembradas en la base de datos (scripts/seed_test_data.sql).</p>
+
 </div>
 </body>
 </html>
