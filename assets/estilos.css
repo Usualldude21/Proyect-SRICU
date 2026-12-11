@@ -27,6 +27,11 @@ body {
     flex-direction: column;
 }
 
+.btn-peligro{
+    background: #dc2626;
+    color: #fff;
+    
+}
 a { color: var(--azul); text-decoration: none; }
 a:hover { text-decoration: underline; }
 

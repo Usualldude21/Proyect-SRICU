@@ -725,3 +725,43 @@ async def completar_incidente(
     db.refresh(incidente)
     incidente = _obtener_incidente(db, incidente.id)
     return _detalle_desde_incidente(db, incidente, token_data["usuario_id"])
+
+@router.delete(
+    "/{incidente_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Eliminar un incidente junto con sus comentarios, votos e imágenes",
+)
+def eliminar_incidente(
+    incidente_id: int,
+    token_data: Annotated[dict, Depends(requiere_departamento)],
+    db: Annotated[Session, Depends(get_db)],
+) -> None:
+    """Elimina permanentemente un reporte asignado al departamento autenticado.
+
+- Requiere rol ``departamento`` y pertenecer al área del incidente.
+- Borra el registro en MySQL (``ON DELETE CASCADE`` elimina comentarios, votos e imágenes en BD).
+- Elimina los archivos físicos de las fotografías en disco.
+    """
+    incidente = _obtener_incidente(db, incidente_id)
+
+    if incidente.departamento_id != token_data.get("departamento_id"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Solo puedes eliminar incidentes de tu departamento",
+        )
+
+    rutas_imagenes = [imagen.ruta_relativa for imagen in incidente.imagenes]
+
+    try:
+        db.delete(incidente)
+        db.commit()
+    except SQLAlchemyError as exc:
+        db.rollback()
+        logger.exception("No se pudo eliminar el incidente en MySQL")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="No se pudo eliminar el incidente de la base de datos",
+        ) from exc
+
+    for ruta in rutas_imagenes:
+        eliminar_imagen(ruta)

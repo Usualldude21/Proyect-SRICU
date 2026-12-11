@@ -20,10 +20,9 @@ if (!$resultado['ok']) {
 
 $incidente = $resultado['cuerpo'];
 $es_departamento = $_SESSION['usuario']['rol'] === 'departamento';
-$puede_cerrar = $es_departamento
-    && $incidente['estado'] !== 'completado'
+$es_de_mi_departamento = $es_departamento
     && (int) $incidente['departamento_id'] === (int) ($_SESSION['usuario']['departamento_id'] ?? 0);
-
+$puede_cerrar = $es_de_mi_departamento && $incidente['estado'] !== 'completado';
 $volver = 'feed.php';
 ?>
 
@@ -97,6 +96,19 @@ $volver = 'feed.php';
         <label for="foto_evidencia">Fotografía de evidencia (JPEG, PNG o WEBP, máx. 25 MB)</label>
         <input type="file" id="foto_evidencia" name="foto_evidencia" accept="image/jpeg,image/png,image/webp">
         <button type="submit" class="btn btn-exito">✔ Marcar como completado</button>
+    </form>
+</section>
+<?php endif; ?>
+
+<?php if ($es_de_mi_departamento): ?>
+<section class="tarjeta">
+    <h2>Zona de administración</h2>
+    <p class="nota">Esta acción eliminará permanentemente el reporte, su hilo de comentarios, votos y fotografías.</p>
+    <form method="post" action="eliminar.php"
+          onsubmit="return confirm('¿Seguro que deseas eliminar este reporte y todos sus comentarios? Esta acción no se puede deshacer.');">
+        <?= csrf_campo() ?>
+        <input type="hidden" name="incidente_id" value="<?= (int) $incidente['id'] ?>">
+        <button type="submit" class="btn btn-peligro">🗑 Eliminar reporte</button>
     </form>
 </section>
 <?php endif; ?>
