@@ -49,10 +49,12 @@ Crea la base de datos campus_incidentes y carga las tablas y datos de prueba des
 Copia la plantilla .env.example a .env y edita tu contraseña de MySQL y clave secreta JWT:
 
 Linux:
+
     cp .env.example .env
-    
+
 
 Windows:
+
     copy .env.example .env
 
 3. Instalar dependencias (requiriments.txt) y ejecutar Backend
@@ -60,6 +62,7 @@ Windows:
 Crea un entorno virtual e instala las librerías listadas en dependencies/requiriments.txt:
 
 Linux:
+
     python3 -m venv .venv
     source .venv/bin/activate
     pip install --upgrade pip
@@ -67,6 +70,7 @@ Linux:
     uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 Windows:
+
     python -m venv .venv
     .venv\Scripts\activate
     pip install --upgrade pip
@@ -85,6 +89,7 @@ Verifica en config.php las URLs de conexión:
     const TILE_URL = '[https://tile.openstreetmap.org/](https://tile.openstreetmap.org/){z}/{x}/{y}.png';
 
 En una segunda terminal (tanto en Linux como en Windows), levanta el servidor integrado de PHP desde la raíz del proyecto:
+
     php -S localhost:8080
 
 Abre en tu navegador: http://localhost:8080/login.php
