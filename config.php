@@ -17,9 +17,10 @@ define(
     is_string($apiBase) && $apiBase !== '' ? rtrim($apiBase, '/') : 'http://127.0.0.1:8000'
 );
 
-// URL de los mosaicos del mapa Leaflet. Debe ser local para que el croquis
-// funcione sin internet; los tiles viven en storage/map_tiles/.
-define('TILE_URL', API_BASE . '/tiles/{z}/{x}/{y}.png');
+// URL de los mosaicos del mapa Leaflet.
+// Modo online: calles, edificios y etiquetas de OpenStreetMap.
+// Para volver al modo offline, usar: API_BASE . '/tiles/{z}/{x}/{y}.png'
+define('TILE_URL', 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
 
 // Zona horaria para formatear fechas que llegan de la API.
 date_default_timezone_set('America/Monterrey');

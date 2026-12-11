@@ -1,6 +1,6 @@
 <?php
 /**
- * Crear un nuevo reporte de incidente con foto y ubicación en el mapa.
+- Crear un nuevo reporte de incidente con foto y ubicación en el mapa.
  */
 declare(strict_types=1);
 
@@ -18,6 +18,11 @@ $limites = api()->get('/mapa')['cuerpo']['limites_campus'] ?? [
     'min_lat' => 25.761110, 'max_lat' => 25.764170,
     'min_lng' => -103.016330, 'max_lng' => -103.008370,
 ];
+
+$ruta_geojson = __DIR__ . '/campus.geojson';
+$edificios = is_file($ruta_geojson)
+    ? json_decode((string) file_get_contents($ruta_geojson), true)
+    : null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     validar_csrf();
@@ -105,8 +110,6 @@ require_once __DIR__ . '/partials/cabecera.php';
 
 <script>
 (function () {
-    // Validación de respaldo: se registra antes de inicializar Leaflet para que
-    // funcione incluso si la librería no carga.
     document.getElementById('form-reportar').addEventListener('submit', function (evento) {
         if (!document.getElementById('latitud').value || !document.getElementById('longitud').value) {
             evento.preventDefault();
@@ -121,6 +124,7 @@ require_once __DIR__ . '/partials/cabecera.php';
     }
 
     var limites = <?= json_encode($limites, JSON_UNESCAPED_UNICODE) ?>;
+    var edificios = <?= json_encode($edificios, JSON_UNESCAPED_UNICODE) ?>;
     var esquina1 = [limites.min_lat, limites.min_lng];
     var esquina2 = [limites.max_lat, limites.max_lng];
 
@@ -137,28 +141,58 @@ require_once __DIR__ . '/partials/cabecera.php';
         maxZoom: 19
     }).addTo(mapa);
 
-    // Rectángulo del campus para guiar al usuario.
     L.rectangle([esquina1, esquina2], {
         color: '#2563eb', weight: 2, fill: false, dashArray: '6 6'
     }).addTo(mapa).bindTooltip('Límites del campus');
 
     var marcador = null;
-    mapa.on('click', function (evento) {
-        var lat = evento.latlng.lat;
-        var lng = evento.latlng.lng;
+    function marcarPunto(latlng) {
+        var lat = latlng.lat;
+        var lng = latlng.lng;
         if (lat < limites.min_lat || lat > limites.max_lat || lng < limites.min_lng || lng > limites.max_lng) {
             alert('El punto está fuera del campus universitario.');
             return;
         }
         if (marcador) {
-            marcador.setLatLng(evento.latlng);
+            marcador.setLatLng(latlng);
         } else {
-            marcador = L.marker(evento.latlng).addTo(mapa);
+            marcador = L.marker(latlng).addTo(mapa);
         }
         document.getElementById('latitud').value = lat.toFixed(8);
         document.getElementById('longitud').value = lng.toFixed(8);
         document.getElementById('coordenadas').textContent =
             'Punto seleccionado: ' + lat.toFixed(6) + ', ' + lng.toFixed(6);
+    }
+
+    if (edificios && edificios.features) {
+        L.geoJSON(edificios, {
+            style: {
+                color: '#1d4ed8',
+                weight: 2,
+                fillColor: '#3b82f6',
+                fillOpacity: 0.35
+            },
+            onEachFeature: function (feature, layer) {
+                if (feature.properties && feature.properties.nombre) {
+                    layer.bindTooltip(feature.properties.nombre, {
+                        permanent: true,
+                        direction: 'center'
+                    });
+                }
+                layer.on('click', function (evento) {
+                    L.DomEvent.stopPropagation(evento);
+                    marcarPunto(evento.latlng);
+                    var inputRef = document.getElementById('referencia_lugar');
+                    if (inputRef && !inputRef.value.trim() && feature.properties && feature.properties.nombre) {
+                        inputRef.value = feature.properties.nombre;
+                    }
+                });
+            }
+        }).addTo(mapa);
+    }
+
+    mapa.on('click', function (evento) {
+        marcarPunto(evento.latlng);
     });
 })();
 </script>

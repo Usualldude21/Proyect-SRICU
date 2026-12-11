@@ -1,6 +1,6 @@
 <?php
 /**
- * Mapa del campus con todos los incidentes como pines.
+- Mapa del campus con todos los incidentes como pines.
  */
 declare(strict_types=1);
 
@@ -26,6 +26,11 @@ if (!$resultado['ok']) {
 $datos = $resultado['cuerpo'];
 $limites = $datos['limites_campus'];
 $pines = $datos['pines'];
+
+$ruta_geojson = __DIR__ . '/campus.geojson';
+$edificios = is_file($ruta_geojson)
+    ? json_decode((string) file_get_contents($ruta_geojson), true)
+    : null;
 ?>
 
 <section class="cabecera-seccion">
@@ -50,6 +55,7 @@ $pines = $datos['pines'];
 
     var limites = <?= json_encode($limites, JSON_UNESCAPED_UNICODE) ?>;
     var pines = <?= json_encode($pines, JSON_UNESCAPED_UNICODE) ?>;
+    var edificios = <?= json_encode($edificios, JSON_UNESCAPED_UNICODE) ?>;
 
     var esquina1 = [limites.min_lat, limites.min_lng];
     var esquina2 = [limites.max_lat, limites.max_lng];
@@ -70,6 +76,25 @@ $pines = $datos['pines'];
     L.rectangle([esquina1, esquina2], {
         color: '#2563eb', weight: 2, fill: false, dashArray: '6 6'
     }).addTo(mapa);
+
+    if (edificios && edificios.features) {
+        L.geoJSON(edificios, {
+            style: {
+                color: '#1d4ed8',
+                weight: 2,
+                fillColor: '#3b82f6',
+                fillOpacity: 0.35
+            },
+            onEachFeature: function (feature, layer) {
+                if (feature.properties && feature.properties.nombre) {
+                    layer.bindTooltip(feature.properties.nombre, {
+                        permanent: true,
+                        direction: 'center'
+                    });
+                }
+            }
+        }).addTo(mapa);
+    }
 
     var iconoPendiente = L.divIcon({
         className: 'pin pin-pendiente',
