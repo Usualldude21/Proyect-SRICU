@@ -9,17 +9,29 @@
 
 declare(strict_types=1);
 
-// URL base del backend FastAPI (ajustar si el backend corre en otro host/puerto).
-const API_BASE = 'http://127.0.0.1:8000';
+// URL base del backend FastAPI. Se puede sobrescribir sin editar el código:
+//   SRICU_API_BASE=http://192.168.1.50:8000 php -S 127.0.0.1:8080 -t .
+$apiBase = $_SERVER['SRICU_API_BASE'] ?? getenv('SRICU_API_BASE');
+define(
+    'API_BASE',
+    is_string($apiBase) && $apiBase !== '' ? rtrim($apiBase, '/') : 'http://127.0.0.1:8000'
+);
 
-// URL de los mosaicos del mapa Leaflet.
-// Online:  'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-// Offline: API_BASE . '/tiles/{z}/{x}/{y}.png'  (requiere mosaicos descargados).
-const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+// URL de los mosaicos del mapa Leaflet. Debe ser local para que el croquis
+// funcione sin internet; los tiles viven en storage/map_tiles/.
+define('TILE_URL', API_BASE . '/tiles/{z}/{x}/{y}.png');
 
 // Zona horaria para formatear fechas que llegan de la API.
 date_default_timezone_set('America/Monterrey');
 
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
     session_start();
 }
+
+// Buffer de salida: permite enviar headers (redirects, 401) aunque la página
+// ya haya empezado a imprimir HTML.
+ob_start();

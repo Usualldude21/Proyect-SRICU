@@ -14,6 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+validar_csrf();
+
 $incidenteId = (int) ($_POST['incidente_id'] ?? 0);
 $volver = (string) ($_POST['volver'] ?? 'feed.php');
 $teniaVoto = ($_POST['tenia_voto'] ?? '0') === '1';

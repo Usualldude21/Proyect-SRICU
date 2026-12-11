@@ -5,8 +5,9 @@
 declare(strict_types=1);
 
 $titulo = 'Mi departamento';
-require_once __DIR__ . '/partials/cabecera.php';
+require_once __DIR__ . '/lib/auth.php';
 requiere_rol('departamento');
+require_once __DIR__ . '/partials/cabecera.php';
 
 $estado = $_GET['estado'] ?? 'no_completado';
 if (!in_array($estado, ['no_completado', 'completado', 'todos'], true)) {

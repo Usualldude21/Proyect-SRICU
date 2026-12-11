@@ -12,8 +12,8 @@ require_once __DIR__ . '/config.php';
 
 $ruta = (string) ($_GET['ruta'] ?? '');
 
-// Solo rutas seguras: AAAA/MM/uuid.ext sin salirse del directorio de medios.
-if (!preg_match('#^\d{4}/\d{2}/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$#', $ruta)) {
+// Solo rutas seguras: AAAA/archivo.ext o AAAA/MM/archivo.ext, sin salir de medios.
+if (!preg_match('#^\d{4}/(?:\d{2}/)?[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$#', $ruta)) {
     http_response_code(400);
     exit('Ruta de imagen no válida');
 }

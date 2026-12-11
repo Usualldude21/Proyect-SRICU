@@ -18,6 +18,11 @@ storage/incidentes/*
 .phpunit.result.cache
 vendor/
 
+# Leaflet local: sí se versiona para que el mapa funcione sin internet
+!assets/vendor/
+!assets/vendor/leaflet/
+!assets/vendor/leaflet/**
+
 # Archivos de sesión temporales
 cookies*.txt
 *.html.bak

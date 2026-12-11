@@ -16,8 +16,8 @@ $es_creador = in_array($usuario['rol'], ['alumno', 'profesor'], true);
     <title><?= e($titulo ?? 'SRICU') ?> · SRICU</title>
     <link rel="stylesheet" href="assets/estilos.css">
     <?php if (!empty($usar_leaflet)): ?>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+    <script src="assets/vendor/leaflet/leaflet.js"></script>
     <?php endif; ?>
 </head>
 <body>

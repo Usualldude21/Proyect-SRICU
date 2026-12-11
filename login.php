@@ -15,6 +15,7 @@ if (!empty($_SESSION['token'])) {
 $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    validar_csrf();
     $correo = trim((string) ($_POST['correo'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
 
@@ -25,6 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $respuesta = $cliente->post('/auth/login', ['correo' => $correo, 'password' => $password]);
 
         if ($respuesta['ok']) {
+            // Evita fijación de sesión: nuevo ID tras autenticar.
+            session_regenerate_id(true);
             $_SESSION['token'] = $respuesta['cuerpo']['access_token'];
             $_SESSION['usuario'] = $respuesta['cuerpo']['usuario'];
             $destino = ($respuesta['cuerpo']['usuario']['rol'] ?? '') === 'departamento'
@@ -55,6 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form method="post" class="formulario">
+        <?= csrf_campo() ?>
         <label for="correo">Correo institucional</label>
         <input type="email" id="correo" name="correo" required
                placeholder="alumno@universidad.edu.mx" autofocus

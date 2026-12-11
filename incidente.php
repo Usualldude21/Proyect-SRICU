@@ -42,6 +42,7 @@ $volver = 'feed.php';
 
         <div class="incidente-votos <?= $incidente['voto_propio'] ? 'votado' : '' ?>">
             <form method="post" action="votar.php">
+                <?= csrf_campo() ?>
                 <input type="hidden" name="incidente_id" value="<?= (int) $incidente['id'] ?>">
                 <input type="hidden" name="volver" value="incidente.php?id=<?= (int) $incidente['id'] ?>">
                 <input type="hidden" name="tenia_voto" value="<?= $incidente['voto_propio'] ? '1' : '0' ?>">
@@ -86,9 +87,13 @@ $volver = 'feed.php';
 <?php if ($puede_cerrar): ?>
 <section class="tarjeta cerrar">
     <h2>Cerrar incidente</h2>
-    <p class="nota">Marca este reporte como completado y adjunta una foto de evidencia (opcional).</p>
+    <p class="nota">Marca este reporte como completado, describe la solución y adjunta una foto de evidencia (opcional).</p>
     <form method="post" action="completar.php" enctype="multipart/form-data" class="formulario formulario-cierre">
+        <?= csrf_campo() ?>
         <input type="hidden" name="incidente_id" value="<?= (int) $incidente['id'] ?>">
+        <label for="comentario_cierre">Nota de cierre (opcional)</label>
+        <textarea id="comentario_cierre" name="comentario_cierre" rows="3" maxlength="2000"
+                  placeholder="Describe cómo se resolvió el incidente…"></textarea>
         <label for="foto_evidencia">Fotografía de evidencia (JPEG, PNG o WEBP, máx. 25 MB)</label>
         <input type="file" id="foto_evidencia" name="foto_evidencia" accept="image/jpeg,image/png,image/webp">
         <button type="submit" class="btn btn-exito">✔ Marcar como completado</button>
@@ -120,6 +125,7 @@ $volver = 'feed.php';
     </ol>
 
     <form method="post" action="comentario.php" class="formulario">
+        <?= csrf_campo() ?>
         <input type="hidden" name="incidente_id" value="<?= (int) $incidente['id'] ?>">
         <label for="contenido">Agregar comentario</label>
         <textarea id="contenido" name="contenido" rows="3" maxlength="2000" required

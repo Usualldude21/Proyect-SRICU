@@ -42,6 +42,12 @@ $pines = $datos['pines'];
 
 <script>
 (function () {
+    if (typeof L === 'undefined') {
+        document.getElementById('mapa-campus').innerHTML =
+            '<p class="nota">No se pudo cargar el mapa. Recarga la página.</p>';
+        return;
+    }
+
     var limites = <?= json_encode($limites, JSON_UNESCAPED_UNICODE) ?>;
     var pines = <?= json_encode($pines, JSON_UNESCAPED_UNICODE) ?>;
 
@@ -49,8 +55,10 @@ $pines = $datos['pines'];
     var esquina2 = [limites.max_lat, limites.max_lng];
 
     var mapa = L.map('mapa-campus', {
-        maxBounds: L.latLngBounds(esquina1, esquina2).pad(0.2),
-        maxBoundsViscosity: 0.8
+        maxBounds: L.latLngBounds(esquina1, esquina2),
+        maxBoundsViscosity: 1.0,
+        minZoom: 15,
+        maxZoom: 19
     });
     mapa.fitBounds([esquina1, esquina2]);
 
@@ -74,17 +82,51 @@ $pines = $datos['pines'];
         iconSize: [18, 18], iconAnchor: [9, 9]
     });
 
+    function escaparHtml(texto) {
+        return String(texto).replace(/[&<>"']/g, function (caracter) {
+            return {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[caracter];
+        });
+    }
+
+    var marcadores = {};
+
     pines.forEach(function (pin) {
         var marcador = L.marker([pin.latitud, pin.longitud], {
             icon: pin.estado === 'completado' ? iconoCompletado : iconoPendiente
         }).addTo(mapa);
         marcador.bindPopup(
-            '<strong>' + pin.titulo + '</strong><br>' +
-            pin.departamento_nombre + ' · ▲ ' + pin.total_votos + ' apoyos<br>' +
-            '<a href="incidente.php?id=' + pin.id + '">Ver detalle →</a>'
+            '<strong>' + escaparHtml(pin.titulo) + '</strong><br>' +
+            escaparHtml(pin.departamento_nombre) + ' · ▲ ' + Number(pin.total_votos) + ' apoyos<br>' +
+            '<a href="incidente.php?id=' + Number(pin.id) + '">Ver detalle →</a>'
         );
-        marcador._icon.id = 'pin-' + pin.id;
+        var elemento = marcador.getElement();
+        if (elemento) {
+            elemento.id = 'pin-' + pin.id;
+        }
+        marcadores[pin.id] = marcador;
     });
+
+    function abrirPinDesdeHash() {
+        var coincidencia = /^#pin-(\d+)$/.exec(window.location.hash || '');
+        if (!coincidencia) {
+            return;
+        }
+        var marcador = marcadores[coincidencia[1]];
+        if (!marcador) {
+            return;
+        }
+        mapa.setView(marcador.getLatLng(), 18);
+        marcador.openPopup();
+    }
+
+    abrirPinDesdeHash();
+    window.addEventListener('hashchange', abrirPinDesdeHash);
 })();
 </script>
 

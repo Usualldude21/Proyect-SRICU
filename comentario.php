@@ -12,6 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+validar_csrf();
+
 $incidenteId = (int) ($_POST['incidente_id'] ?? 0);
 $contenido = trim((string) ($_POST['contenido'] ?? ''));
 

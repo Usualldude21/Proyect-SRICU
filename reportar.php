@@ -20,6 +20,7 @@ $limites = api()->get('/mapa')['cuerpo']['limites_campus'] ?? [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    validar_csrf();
     $foto = ApiCliente::archivo($_FILES['foto'] ?? []);
     $campos = [
         'titulo' => trim((string) ($_POST['titulo'] ?? '')),
@@ -61,6 +62,7 @@ require_once __DIR__ . '/partials/cabecera.php';
 <?php endif; ?>
 
 <form method="post" enctype="multipart/form-data" class="formulario formulario-reportar" id="form-reportar">
+    <?= csrf_campo() ?>
     <div class="fila">
         <div class="columna">
             <label for="titulo">Título del incidente *</label>
@@ -103,13 +105,30 @@ require_once __DIR__ . '/partials/cabecera.php';
 
 <script>
 (function () {
+    // Validación de respaldo: se registra antes de inicializar Leaflet para que
+    // funcione incluso si la librería no carga.
+    document.getElementById('form-reportar').addEventListener('submit', function (evento) {
+        if (!document.getElementById('latitud').value || !document.getElementById('longitud').value) {
+            evento.preventDefault();
+            alert('Selecciona la ubicación del incidente en el mapa.');
+        }
+    });
+
+    if (typeof L === 'undefined') {
+        document.getElementById('coordenadas').textContent =
+            'No se pudo cargar el mapa. Recarga la página para intentarlo de nuevo.';
+        return;
+    }
+
     var limites = <?= json_encode($limites, JSON_UNESCAPED_UNICODE) ?>;
     var esquina1 = [limites.min_lat, limites.min_lng];
     var esquina2 = [limites.max_lat, limites.max_lng];
 
     var mapa = L.map('mapa-reportar', {
         maxBounds: L.latLngBounds(esquina1, esquina2),
-        maxBoundsViscosity: 0.9
+        maxBoundsViscosity: 1.0,
+        minZoom: 15,
+        maxZoom: 19
     });
     mapa.fitBounds([esquina1, esquina2]);
 
@@ -140,14 +159,6 @@ require_once __DIR__ . '/partials/cabecera.php';
         document.getElementById('longitud').value = lng.toFixed(8);
         document.getElementById('coordenadas').textContent =
             'Punto seleccionado: ' + lat.toFixed(6) + ', ' + lng.toFixed(6);
-    });
-
-    // No permitir enviar sin coordenadas.
-    document.getElementById('form-reportar').addEventListener('submit', function (evento) {
-        if (!document.getElementById('latitud').value) {
-            evento.preventDefault();
-            alert('Selecciona la ubicación del incidente en el mapa.');
-        }
     });
 })();
 </script>

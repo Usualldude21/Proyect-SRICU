@@ -87,6 +87,7 @@ $enlace_pagina = function (int $num) use ($filtros): string {
         <article class="tarjeta incidente estado-<?= e($item['estado']) ?>">
             <div class="incidente-votos <?= $item['voto_propio'] ? 'votado' : '' ?>">
                 <form method="post" action="votar.php">
+                    <?= csrf_campo() ?>
                     <input type="hidden" name="incidente_id" value="<?= (int) $item['id'] ?>">
                     <input type="hidden" name="volver" value="<?= e($_SERVER['REQUEST_URI'] ?? 'feed.php') ?>">
                     <input type="hidden" name="tenia_voto" value="<?= $item['voto_propio'] ? '1' : '0' ?>">
