@@ -24,15 +24,16 @@ Plataforma web multiplataforma (**Linux y Windows**) para el reporte, geolocaliz
 
 ## Requisitos Previos (Linux y Windows)
 
-    Python 3.10 o superior (en Windows, marcar la opción "Add Python to PATH" durante la instalación).
+Python 3.10 o superior (en Windows, marcar la opción "Add Python to PATH" durante la instalación).
 
-    MySQL Server 8.0+ activo y accesible en localhost:3306.
+MySQL Server 8.0+ activo y accesible en localhost:3306.
 
-    PHP 8.1 o superior con las extensiones curl y fileinfo habilitadas en php.ini, además de los siguientes límites para permitir la subida de fotografías de hasta 25 MB:
-        extension=curl
-        extension=fileinfo
-        upload_max_filesize = 30M
-        post_max_size = 35M
+PHP 8.1 o superior con las extensiones curl y fileinfo habilitadas en php.ini, además de los siguientes límites para permitir la subida de fotografías de hasta 25 MB:
+
+extension=curl
+extension=fileinfo
+upload_max_filesize = 30M
+post_max_size = 35M
 ---
 
 ## Instalación y Ejecución
@@ -49,6 +50,7 @@ Copia la plantilla .env.example a .env y edita tu contraseña de MySQL y clave s
 
 Linux:
     cp .env.example .env
+    
 
 Windows:
     copy .env.example .env
